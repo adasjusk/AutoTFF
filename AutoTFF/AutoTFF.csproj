@@ -49,7 +49,7 @@
     <ErrorReport>prompt</ErrorReport>
   </PropertyGroup>
   <PropertyGroup>
-    <ManagedDir>C:\Users\Adas\Desktop\Managed</ManagedDir>
+    <ManagedDir Condition=" '$(ManagedDir)' == '' ">C:\Users\Adas\Desktop\Managed</ManagedDir>
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="LabApi">
@@ -90,11 +90,23 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Class1.cs" />
+    <Compile Include="AutoTFF.cs" />
+    <Compile Include="Config.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
+  </ItemGroup>
+  <!-- game code since 15.0 -->
+  <ItemGroup Condition="Exists('$(ManagedDir)/Northwood.SCPSL.dll')">
+    <Reference Include="Northwood.SCPSL">
+      <HintPath>$(ManagedDir)\Northwood.SCPSL.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="DigitalDust">
+      <HintPath>$(ManagedDir)\DigitalDust.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
